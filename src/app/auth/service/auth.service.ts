@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { computed, inject, Service } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { APP_API } from '../../config/api.config';
 import { APP_CONST } from '../../config/const.config';

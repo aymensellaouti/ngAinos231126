@@ -4,6 +4,7 @@ import { CvService } from '../services/cv.service';
 import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../config/routes.config';
 import { DefaultImagePipe } from '../pipes/default-image-pipe';
+import { AuthService } from '../../auth/service/auth.service';
 
 @Component({
   selector: 'app-details-cv',
@@ -13,6 +14,7 @@ import { DefaultImagePipe } from '../pipes/default-image-pipe';
 })
 export class DetailsCvComponent implements OnInit {
   id = input.required<number>();
+  authService = inject(AuthService);
   cvService = inject(CvService);
   cv = signal<Cv| null>(null)
   router = inject(Router);

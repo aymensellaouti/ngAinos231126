@@ -14,11 +14,24 @@
           /* Active cette route uniquement si on l'apppelle et non si c'est une sous route */
           [routerLinkActiveOptions]="{exact:true}"
         >Home</a>
-        <a class="nav-link" routerLink="cv" routerLinkActive="active text-danger">Cv</a>
+        <a
+          class="nav-link"
+          routerLink="cv"
+          routerLinkActive="active text-danger"
+          /* Active cette route uniquement si on l'apppelle et non si c'est une sous route */
+          [routerLinkActiveOptions]="{exact:true}"
+        >Cv</a>
+        @if (authService.isAuthenticated()) {
+           <a class="nav-link" routerLink="cv/add" routerLinkActive="active text-danger">Add Cv</a>
+        }
         <a class="nav-link" routerLink="todo" routerLinkActive="active text-danger">Todo</a>
-        <a class="nav-link" routerLink="login" routerLinkActive="active text-danger">Login</a>
         <a class="nav-link" routerLink="weekTodo" routerLinkActive="active text-danger">Week Todo</a>
         <a class="nav-link" routerLink="color" routerLinkActive="active text-danger">Color</a>
+        @if (authService.isAuthenticated()) {
+          <a class="nav-link" (click)="logout()">Logout</a>
+        } @else {
+          <a class="nav-link" routerLink="login" routerLinkActive="active text-danger">Login</a>
+        }
       </div>
     </div>
   </div>

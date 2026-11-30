@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../auth/service/auth.service';
+import { APP_ROUTES } from '../../config/routes.config';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -7,4 +9,11 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',
 })
-export class Navbar {}
+export class Navbar {
+  authService = inject(AuthService);
+  router = inject(Router)
+  logout() {
+    this.authService.logout();
+    this.router.navigate([APP_ROUTES.login])
+  }
+}
