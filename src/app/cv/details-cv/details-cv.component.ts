@@ -29,12 +29,16 @@ export class DetailsCvComponent implements OnInit {
         this.router.navigate([APP_ROUTES.cv]);
       },
     });
+    //if (!this.cv())this.router.navigate([APP_ROUTES.cv]);
   }
   deleteCv() {
     const cv = this.cv();
     if (cv) {
-      this.cvService.deleteCv(cv);
-      this.router.navigate([APP_ROUTES.cv]);
+      this.cvService.deleteCvByIdFromApi(cv).subscribe({
+        next: () => this.router.navigate([APP_ROUTES.cv]),
+        error: (e) => console.log({erreur:e})
+      });
+
     }
   }
 }

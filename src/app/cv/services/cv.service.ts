@@ -63,4 +63,7 @@ export class CvService {
   getCvByIdFromApi(id: number): Observable<Cv> {
     return this.httpClient.get<Cv>(APP_API.cv + id);
   }
+  deleteCvByIdFromApi(cv: Cv): Observable<{count:number}> {
+    return this.httpClient.get<{ count: number }>(APP_API.cv + cv.id);
+  }
 }
