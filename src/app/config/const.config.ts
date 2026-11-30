@@ -1,4 +1,7 @@
 export const APP_CONST = {
   btcUsd: 60145,
-  defaultImage: 'cv.png'
+  defaultImage: 'cv.png',
+  tokenParamName: 'access_token',
+  authHeadersName: 'Authorization',
+  token: 'token',
 };

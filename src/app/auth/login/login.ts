@@ -1,6 +1,11 @@
-import { Component, effect, signal, WritableSignal } from '@angular/core';
+import { Component, effect, inject, signal, WritableSignal } from '@angular/core';
 import { CredentialsDto } from '../dto/credentials.dto';
 import { email, form, minLength, required, FormField, FormRoot } from '@angular/forms/signals';
+import { AuthService } from '../service/auth.service';
+import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
+import { APP_ROUTES } from '../../config/routes.config';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   imports: [FormField, FormRoot],
@@ -11,23 +16,43 @@ import { email, form, minLength, required, FormField, FormRoot } from '@angular/
 export class Login {
   credentials: WritableSignal<CredentialsDto> = signal({
     email: '',
-    password:''
+    password: '',
   });
+  authService = inject(AuthService);
+  toastr = inject(ToastrService);
+  router = inject(Router);
+  loginForm = form(
+    this.credentials,
+    (form) => {
+      required(form.email, {
+        message: 'champ obligatoire',
+      });
+      required(form.password, {
+        message: 'trop court',
+      });
+      email(form.email, {
+        message: 'email obligatoire',
+      });
+      minLength(form.password, 4);
+    },
+    {
+      submission: {
+        action: async (form) => {
+          const res = await firstValueFrom(this.authService.login(form().value()));
+          if(res) {
+              this.toastr.success('Bienvenu');
+              this.router.navigate([APP_ROUTES.cv]);
+              return;
+            } else {
+              this.toastr.error(`Veuillez vérifier vos credentials`);
+              return { kind: 'serverError', message: 'Failed to submit form' };
+            }
+          }
+      },
+    },
+  );
 
-  loginForm = form(this.credentials, (form) => {
-    required(form.email, {
-      message: 'champ obligatoire'
-    });
-    required(form.password, {
-      message: 'trop court',
-    });
-    email(form.email, {
-      message: 'email obligatoire',
-    });
-    minLength(form.password, 4);
-  })
-
-  showErrorEffect  = effect(() => {
+  showErrorEffect = effect(() => {
     console.log(this.loginForm().errors());
-  })
+  });
 }

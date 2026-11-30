@@ -1,8 +1,9 @@
 import {  inject, Injectable, Signal, signal } from '@angular/core';
 import { Cv } from '../model/cv';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { APP_API } from '../../config/api.config';
 import { Observable } from 'rxjs';
+import { APP_CONST } from '../../config/const.config';
 
 
 
@@ -64,6 +65,9 @@ export class CvService {
     return this.httpClient.get<Cv>(APP_API.cv + id);
   }
   deleteCvByIdFromApi(cv: Cv): Observable<{count:number}> {
-    return this.httpClient.get<{ count: number }>(APP_API.cv + cv.id);
+    const token = localStorage.getItem(APP_CONST.token);
+    //const params = new HttpParams().set(APP_CONST.tokenParamName, token ?? '');
+    const headers = new HttpHeaders().set(APP_CONST.authHeadersName, token ?? '');
+    return this.httpClient.get<{ count: number }>(APP_API.cv + cv.id, {headers});
   }
 }
