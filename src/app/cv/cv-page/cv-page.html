@@ -6,7 +6,7 @@
       <p>{{ 1 | btc2Usd | currency}}</p>
       <p>{{ 10000 | btc2Usd:false| currency:'BTC' }}</p>
     </div>
-    <app-cv-list [cvs]="cvs()" />
+    <app-cv-list [cvs]="cvsResource.value()" />
   </div>
   <div class="col">
     <app-cv-card [cv]="selectedCv()" />

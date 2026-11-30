@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../config/routes.config';
 import { DefaultImagePipe } from '../pipes/default-image-pipe';
 import { AuthService } from '../../auth/service/auth.service';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { catchError, EMPTY } from 'rxjs';
 
 @Component({
   selector: 'app-details-cv',
@@ -13,11 +15,19 @@ import { AuthService } from '../../auth/service/auth.service';
   imports: [DefaultImagePipe],
 })
 export class DetailsCvComponent implements OnInit {
-  id = input.required<number>();
   authService = inject(AuthService);
   cvService = inject(CvService);
-  cv = signal<Cv| null>(null)
+  //cv = signal<Cv| null>(null)
   router = inject(Router);
+  id = input.required<number>();
+  cvResource = rxResource({
+    stream: () => this.cvService.getCvByIdFromApi(this.id()).pipe(
+      catchError(() => {
+        this.router.navigate([APP_ROUTES.cv]);
+        return EMPTY;
+      })
+    )
+  })
   // notFoundEffect = effect(() => {
   //   if (!this.cv()) {
   //     this.router.navigate([APP_ROUTES.cv]);
@@ -25,16 +35,11 @@ export class DetailsCvComponent implements OnInit {
   // });
 
   ngOnInit(): void {
-    this.cvService.getCvByIdFromApi(this.id()).subscribe({
-      next: (cvsApi) => this.cv.set(cvsApi),
-      error: (e) => {
-        this.router.navigate([APP_ROUTES.cv]);
-      },
-    });
+
     //if (!this.cv())this.router.navigate([APP_ROUTES.cv]);
   }
   deleteCv() {
-    const cv = this.cv();
+    const cv = this.cvResource.value();
     if (cv) {
       this.cvService.deleteCvByIdFromApi(cv).subscribe({
         next: () => this.router.navigate([APP_ROUTES.cv]),

@@ -4,4 +4,5 @@ export const APP_CONST = {
   tokenParamName: 'access_token',
   authHeadersName: 'Authorization',
   token: 'token',
+  env: 'dev'
 };

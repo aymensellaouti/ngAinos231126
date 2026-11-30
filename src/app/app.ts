@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { First } from './components/first/first';
 import { Second } from './components/second/second';
 import { Color } from './components/color/color';
@@ -13,6 +13,8 @@ import { WeekTodoComponent } from './todo/week-todo/week-todo.component';
 import { RouterOutlet } from '@angular/router';
 import { Navbar } from './components/navbar/navbar';
 import { HotCold } from './rxjs/hot-cold/hot-cold';
+import { LOGGER_TOKEN } from './providers/tokens/logger.token';
+import { LoggerService } from './services/logger.service';
 
 @Component({
   // Tout ce dont j'ai besoin dans la vue
@@ -25,4 +27,8 @@ import { HotCold } from './rxjs/hot-cold/hot-cold';
   templateUrl: './app.html',
 })
 export class App {
+  loggerService = inject(LoggerService);
+  constructor() {
+    this.loggerService.log('cc')
+  }
 }

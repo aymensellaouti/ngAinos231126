@@ -6,6 +6,9 @@ import { provideSignalFormsConfig } from '@angular/forms/signals';
 import { NG_STATUS_CLASSES } from '@angular/forms/signals/compat';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './auth/interceptor/auth-interceptor';
+import { LOGGER_TOKEN } from './providers/tokens/logger.token';
+import { LoggerFactory } from './providers/factories/logger.factory';
+import { LoggerService } from './services/logger.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -17,6 +20,10 @@ export const appConfig: ApplicationConfig = {
     }),
     provideHttpClient(withInterceptors([
       authInterceptor
-    ]))
+    ])),
+    {
+      provide: LoggerService,
+      useClass: LoggerService
+    }
   ],
 };
