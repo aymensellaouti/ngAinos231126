@@ -8,6 +8,18 @@
       </li>
       }
     </ol>
+    <ol class="list-group">
+      @if (todosResource.isLoading()) {
+       <div class="alert alert-info">
+        Loading...
+       </div>
+      }
+      @for (todo of todosResource.value(); track $index) {
+      <li class="list-group-item">
+        {{todo.todo}}
+      </li>
+      }
+    </ol>
   </div>
   <div class="col">
     <form [formRoot]="todoForm">

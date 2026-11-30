@@ -10,11 +10,13 @@ import { DetailsCvComponent } from './cv/details-cv/details-cv.component';
 import { Login } from './auth/login/login';
 import { AddCv } from './cv/add-cv/add-cv';
 import { authGuard } from './auth/guard/auth-guard';
+import { DetailTodo } from './todo/detail-todo/detail-todo';
 
 export const routes: Routes = [
   { path: '', component: First },
   { path: 'color', component: Color },
   { path: 'todo', component: TodoComponent },
+  { path: 'todo/detail', component: DetailTodo },
   { path: 'weekTodo', component: WeekTodoComponent },
   { path: 'cv', component: CvPage },
   { path: 'login', component: Login },

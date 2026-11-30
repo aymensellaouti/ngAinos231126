@@ -1,0 +1,11 @@
+@if (id() > 1) {
+  <button (click)="id.update(val => val-1)" class="btn btn-success">précedent</button>
+}
+<button (click)="id.update(val => val+1)" class="btn btn-danger">suivant</button>
+@if (todoResource.isLoading()) {
+  <div class="alert alert-info">Loading...</div>
+} @else {
+  <div class="alert alert-secondary">
+    {{todoResource.value()?.todo}}
+  </div>
+}
