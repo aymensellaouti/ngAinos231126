@@ -65,9 +65,6 @@ export class CvService {
     return this.httpClient.get<Cv>(APP_API.cv + id);
   }
   deleteCvByIdFromApi(cv: Cv): Observable<{count:number}> {
-    const token = localStorage.getItem(APP_CONST.token);
-    //const params = new HttpParams().set(APP_CONST.tokenParamName, token ?? '');
-    const headers = new HttpHeaders().set(APP_CONST.authHeadersName, token ?? '');
-    return this.httpClient.get<{ count: number }>(APP_API.cv + cv.id, {headers});
+        return this.httpClient.get<{ count: number }>(APP_API.cv + cv.id);
   }
 }

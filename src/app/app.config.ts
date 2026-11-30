@@ -4,6 +4,8 @@ import { routes } from './app.routes';
 import { provideToastr } from 'ngx-toastr';
 import { provideSignalFormsConfig } from '@angular/forms/signals';
 import { NG_STATUS_CLASSES } from '@angular/forms/signals/compat';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor } from './auth/interceptor/auth-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -12,6 +14,9 @@ export const appConfig: ApplicationConfig = {
     provideToastr(),
     provideSignalFormsConfig({
       classes: NG_STATUS_CLASSES
-    })
+    }),
+    provideHttpClient(withInterceptors([
+      authInterceptor
+    ]))
   ],
 };
