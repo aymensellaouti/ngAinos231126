@@ -12,10 +12,11 @@ import { TodoComponent } from './todo/todo/todo.component';
 import { WeekTodoComponent } from './todo/week-todo/week-todo.component';
 import { RouterOutlet } from '@angular/router';
 import { Navbar } from './components/navbar/navbar';
+import { HotCold } from './rxjs/hot-cold/hot-cold';
 
 @Component({
   // Tout ce dont j'ai besoin dans la vue
-  imports: [First, Second, Color, Som, TtcComponent, Pere, CvPage, NgStyleExample, NgClassExample, TodoComponent, WeekTodoComponent, RouterOutlet, Navbar],
+  imports: [First, Second, Color, Som, TtcComponent, Pere, CvPage, NgStyleExample, NgClassExample, TodoComponent, WeekTodoComponent, RouterOutlet, Navbar, HotCold],
   // Comment appeler mon composant
   selector: 'app-root',
   // mon css

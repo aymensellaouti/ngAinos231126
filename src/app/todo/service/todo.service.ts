@@ -1,13 +1,32 @@
 import { inject, Injectable, signal, Signal } from "@angular/core";
 import { Todo } from "../model/todo";
 import { LoggerService } from "../../services/logger.service";
+import { HttpClient } from "@angular/common/http";
+import { APP_API } from "../../config/api.config";
+import { map } from "rxjs";
+
+export interface TodoApiResponse {
+  todos: TodoApi[]
+  total: number
+  skip: number
+  limit: number
+}
+
+export interface TodoApi {
+  id: number
+  todo: string
+  completed: boolean
+  userId: number
+}
+
 
 @Injectable({
   providedIn: 'root',
 })
 export class TodoService {
   #todos = signal<Todo[]>([]);
-  loggerService = inject(LoggerService)
+  loggerService = inject(LoggerService);
+  httpClient = inject(HttpClient);
   /**
    * elle retourne la liste des todos
    *
@@ -15,6 +34,12 @@ export class TodoService {
    */
   getTodos(): Signal<Todo[]> {
     return this.#todos.asReadonly();;
+  }
+
+  getTodosFromApi() {
+    return this.httpClient.get<TodoApiResponse>(APP_API.todos).pipe(
+      map(response => response.todos)
+    )
   }
 
   /**

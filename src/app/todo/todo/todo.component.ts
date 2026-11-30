@@ -15,7 +15,12 @@ export class TodoComponent {
   todoService = inject(TodoService);
   // Le signal qui représente le formulaire
   todo = signal(new Todo());
+  constructor() {
+    this.todoService.getTodosFromApi().subscribe({
+      next:(todos) => console.log({todos})
 
+    })
+  }
   protected readonly todoForm = form(this.todo, (form) => {
     required(form.name);
     required(form.content);
