@@ -8,6 +8,7 @@ import { LoggerService } from '../../services/logger.service';
 import { SayHello } from '../../services/sayHello.service';
 import { CvService } from '../services/cv.service';
 import { EmbaucheComponent } from '../embauche/embauche.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   imports: [CvList, CvCard, DatePipe, UpperCasePipe, Btc2UsdPipe, CurrencyPipe, EmbaucheComponent],
@@ -16,12 +17,22 @@ import { EmbaucheComponent } from '../embauche/embauche.component';
   templateUrl: './cv-page.html'
 })
 export class CvPage {
+  cvs = signal<Cv[]>([]);
   today = new Date();
   cvService = inject(CvService);
+  toastrService = inject(ToastrService);
   selectedCv = this.cvService.getSelectedCv();
   constructor(private logger: LoggerService, private sayHello: SayHello) {
-    logger.log('je suis le cvPageComponent');
-    this.sayHello.hello()
+    // logger.log('je suis le cvPageComponent');
+    // this.sayHello.hello()
+    this.cvService.getCvsFromApi().subscribe({
+      next: (cvsApi) => this.cvs.set(cvsApi),
+      error: (e) => {
+        const fakeCvs = this.cvService.getCvs();
+        this.cvs.set(fakeCvs());
+        this.toastrService.error(`Attention les cvs sont ficitifs veuillez contacter l'admin`)
+      }
+    })
   }
-  cvs = this.cvService.getCvs()
+  //cvs = this.cvService.getCvs()
 }
