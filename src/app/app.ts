@@ -15,10 +15,11 @@ import { Navbar } from './components/navbar/navbar';
 import { HotCold } from './rxjs/hot-cold/hot-cold';
 import { LOGGER_TOKEN } from './providers/tokens/logger.token';
 import { LoggerService } from './services/logger.service';
+import { SliderComponent } from './rxjs/slider/slider.component';
 
 @Component({
   // Tout ce dont j'ai besoin dans la vue
-  imports: [First, Second, Color, Som, TtcComponent, Pere, CvPage, NgStyleExample, NgClassExample, TodoComponent, WeekTodoComponent, RouterOutlet, Navbar, HotCold],
+  imports: [First, Second, Color, Som, TtcComponent, Pere, CvPage, NgStyleExample, NgClassExample, TodoComponent, WeekTodoComponent, RouterOutlet, Navbar, HotCold, SliderComponent],
   // Comment appeler mon composant
   selector: 'app-root',
   // mon css

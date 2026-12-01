@@ -1,24 +1,28 @@
 import { Component, Input } from "@angular/core";
 import { Observable, map, startWith, timer } from "rxjs";
-import { NgStyle } from "@angular/common";
+import { AsyncPipe, NgStyle } from "@angular/common";
 
 @Component({
-    selector: "app-slider",
-    templateUrl: "./slider.component.html",
-    styleUrls: ["./slider.component.css"],
-    standalone: true,
-    imports: [NgStyle],
+  selector: 'app-slider',
+  templateUrl: './slider.component.html',
+  styleUrls: ['./slider.component.css'],
+  standalone: true,
+  imports: [NgStyle, AsyncPipe],
 })
 export class SliderComponent {
   timer = 1500;
   imagePaths = [
-    "as.jpg",
-    "cv.png",
-    "rotating_card_profile.png",
-    "rotating_card_profile2.png",
-    "rotating_card_profile3.png",
+    'as.jpg',
+    'cv.png',
+    'rotating_card_profile.png',
+    'rotating_card_profile2.png',
+    'rotating_card_profile3.png',
   ];
 
   /* Todo : Créer le flux permettant de générer les images à afficher dans le slider */
-  paths$!: Observable<string>;
+  paths$: Observable<string> = timer(0, this.timer).pipe(
+    //0 1 2 3 4 5 6 7
+    map(index => this.imagePaths[index % this.imagePaths.length])
+    // as.jpg cv.png rotating_card_profile.png
+  );
 }
