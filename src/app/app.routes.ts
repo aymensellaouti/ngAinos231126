@@ -1,29 +1,52 @@
 import { Routes } from '@angular/router';
-import { First } from './components/first/first';
-import { Color } from './components/color/color';
-import { TodoComponent } from './todo/todo/todo.component';
-import { WeekTodoComponent } from './todo/week-todo/week-todo.component';
-import { CvPage } from './cv/cv-page/cv-page';
-import { Second } from './components/second/second';
-import { Nf404 } from './components/nf404/nf404';
-import { DetailsCvComponent } from './cv/details-cv/details-cv.component';
-import { Login } from './auth/login/login';
-import { AddCv } from './cv/add-cv/add-cv';
+
 import { authGuard } from './auth/guard/auth-guard';
-import { DetailTodo } from './todo/detail-todo/detail-todo';
-import { ProductsComponent } from './products/products.component';
 
 export const routes: Routes = [
-  { path: '', component: First },
-  { path: 'color', component: Color },
-  { path: 'products', component: ProductsComponent },
-  { path: 'todo', component: TodoComponent },
-  { path: 'todo/detail', component: DetailTodo },
-  { path: 'weekTodo', component: WeekTodoComponent },
-  { path: 'cv', component: CvPage },
-  { path: 'login', component: Login },
-  { path: 'cv/add', component: AddCv, canActivate: [authGuard] },
-  { path: 'cv/:id', component: DetailsCvComponent },
-  { path: 'hello/:name', component: Second },
-  { path: '**', component: Nf404 },
+  { path: '', loadComponent: () => import('./components/first/first').then((m) => m.First) },
+  { path: 'color', loadComponent: () => import('./components/color/color').then((m) => m.Color) },
+  {
+    path: 'products',
+    loadComponent: () => import('./products/products.component').then((m) => m.ProductsComponent),
+  },
+  {
+    path: 'todo',
+    loadComponent: () => import('./todo/todo/todo.component').then((m) => m.TodoComponent),
+  },
+  {
+    path: 'defer',
+    loadComponent: () => import('./defer/defer/defer.component').then((m) => m.DeferComponent),
+  },
+  {
+    path: 'todo/detail',
+    loadComponent: () => import('./todo/detail-todo/detail-todo').then((m) => m.DetailTodo),
+  },
+  {
+    path: 'weekTodo',
+    loadComponent: () =>
+      import('./todo/week-todo/week-todo.component').then((m) => m.WeekTodoComponent),
+  },
+  {
+    path: 'cv',
+    loadComponent: () => import('./cv/cv-page/cv-page').then((module) => module.CvPage),
+    data: {
+      preload: true
+    }
+  },
+  { path: 'login', loadComponent: () => import('./auth/login/login').then((m) => m.Login) },
+  {
+    path: 'cv/add',
+    loadComponent: () => import('./cv/add-cv/add-cv').then((m) => m.AddCv),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'cv/:id',
+    loadComponent: () =>
+      import('./cv/details-cv/details-cv.component').then((m) => m.DetailsCvComponent),
+  },
+  {
+    path: 'hello/:name',
+    loadComponent: () => import('./components/second/second').then((m) => m.Second),
+  },
+  { path: '**', loadComponent: () => import('./components/nf404/nf404').then((m) => m.Nf404) },
 ];

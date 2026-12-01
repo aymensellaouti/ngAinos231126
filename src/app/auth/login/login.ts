@@ -1,11 +1,12 @@
 import { Component, effect, inject, signal, WritableSignal } from '@angular/core';
 import { CredentialsDto } from '../dto/credentials.dto';
-import { email, form, minLength, required, FormField, FormRoot } from '@angular/forms/signals';
+import { email, form, minLength, required, FormField, FormRoot, validate } from '@angular/forms/signals';
 import { AuthService } from '../service/auth.service';
 import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
 import { APP_ROUTES } from '../../config/routes.config';
 import { firstValueFrom } from 'rxjs';
+
 
 @Component({
   imports: [FormField, FormRoot],
@@ -34,6 +35,13 @@ export class Login {
         message: 'email obligatoire',
       });
       minLength(form.password, 4);
+      validate(form.email, context => {
+        const blackListEmails = ["pirate@gmail.com"];
+        if (blackListEmails.includes(context.value())) {
+          return {kind: 'mail innaceptable', message:'cet email est blacklisté'};
+        }
+        return undefined;
+      })
     },
     {
       submission: {

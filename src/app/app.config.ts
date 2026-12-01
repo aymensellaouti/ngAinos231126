@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { PreloadAllModules, provideRouter, withComponentInputBinding, withPreloading } from '@angular/router';
 import { routes } from './app.routes';
 import { provideToastr } from 'ngx-toastr';
 import { provideSignalFormsConfig } from '@angular/forms/signals';
@@ -16,10 +16,11 @@ import { UUID_TOKEN } from './providers/tokens/uuid.token';
 import {v4 as uuidV4} from 'uuid';
 import { Logger2Service } from './services/logger2.service';
 import { Logger3Service } from './services/logger3.service';
+import { CustomPreloadingStrategy } from './components/preloadingStrategy/custom.preloading-strategy';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withComponentInputBinding()),
+    provideRouter(routes, withComponentInputBinding(), withPreloading(CustomPreloadingStrategy)),
     provideToastr(),
     provideSignalFormsConfig({
       classes: NG_STATUS_CLASSES,
@@ -42,7 +43,8 @@ export const appConfig: ApplicationConfig = {
       provide: LOGGER_TOKEN,
       useClass: Logger2Service,
       multi: true,
-    },    {
+    },
+    {
       provide: LOGGER_TOKEN,
       useClass: Logger3Service,
       multi: true,
