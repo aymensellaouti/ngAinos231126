@@ -9,6 +9,9 @@ import { authInterceptor } from './auth/interceptor/auth-interceptor';
 import { LOGGER_TOKEN } from './providers/tokens/logger.token';
 import { LoggerFactory } from './providers/factories/logger.factory';
 import { LoggerService } from './services/logger.service';
+import { CvService } from './cv/services/cv.service';
+import { APP_CONST } from './config/const.config';
+import { FakeCvService } from './cv/services/fake-cv.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -22,8 +25,8 @@ export const appConfig: ApplicationConfig = {
       authInterceptor
     ])),
     {
-      provide: LoggerService,
-      useClass: LoggerService
+      provide: CvService,
+      useClass: APP_CONST.env == 'prod' ? CvService : FakeCvService
     }
   ],
 };

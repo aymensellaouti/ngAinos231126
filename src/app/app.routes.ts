@@ -11,10 +11,12 @@ import { Login } from './auth/login/login';
 import { AddCv } from './cv/add-cv/add-cv';
 import { authGuard } from './auth/guard/auth-guard';
 import { DetailTodo } from './todo/detail-todo/detail-todo';
+import { ProductsComponent } from './products/products.component';
 
 export const routes: Routes = [
   { path: '', component: First },
   { path: 'color', component: Color },
+  { path: 'products', component: ProductsComponent },
   { path: 'todo', component: TodoComponent },
   { path: 'todo/detail', component: DetailTodo },
   { path: 'weekTodo', component: WeekTodoComponent },

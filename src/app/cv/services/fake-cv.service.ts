@@ -1,4 +1,4 @@
-import {  inject, Injectable, Signal, signal } from '@angular/core';
+import {  inject, Injectable, Injector, Signal, signal } from '@angular/core';
 import { Cv } from '../model/cv';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { APP_API } from '../../config/api.config';
@@ -18,7 +18,7 @@ export class FakeCvService {
     new Cv(2, 'sellaouti', 'skander', 'enfant', '12324', '       ', 8),
     new Cv(3, 'Hever', 'Laurent', 'Computer Science', '4444', 'rotating_card_profile3.png', 41),
   ]);
-
+  injector = inject(Injector);
   #selectedCv = signal<Cv | null>(null);
 
   /**
@@ -60,7 +60,9 @@ export class FakeCvService {
   }
 
   getCvsFromApi(): Observable<Cv[]> {
-    return toObservable(this.#cvs);
+    return toObservable(this.#cvs, {
+      injector: this.injector
+    });
   }
   getCvByIdFromApi(id: number): Observable<Cv> {
     return this.httpClient.get<Cv>(APP_API.cv + id);
