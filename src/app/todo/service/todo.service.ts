@@ -4,6 +4,7 @@ import { LoggerService } from "../../services/logger.service";
 import { HttpClient } from "@angular/common/http";
 import { APP_API } from "../../config/api.config";
 import { map } from "rxjs";
+import { UUID_TOKEN } from "../../providers/tokens/uuid.token";
 
 export interface TodoApiResponse {
   todos: TodoApi[]
@@ -27,6 +28,7 @@ export class TodoService {
   #todos = signal<Todo[]>([]);
   loggerService = inject(LoggerService);
   httpClient = inject(HttpClient);
+  uuid = inject(UUID_TOKEN);
   /**
    * elle retourne la liste des todos
    *
@@ -49,7 +51,11 @@ export class TodoService {
    *
    */
   addTodo(todo: Todo): void {
-    this.#todos.update((todos) => [...todos, todo]);
+
+    this.#todos.update((todos) => [...todos, {
+      ...todo,
+      id: this.uuid()
+    }]);
   }
 
   /**

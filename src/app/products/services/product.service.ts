@@ -1,8 +1,8 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { API } from "src/config/api.config";
 import { Settings } from "../dto/product-settings.dto";
 import { ProductApiResponse } from "../dto/product-api-response.dto";
+import { APP_API } from "../../config/api.config";
 
 @Injectable({
   providedIn: "root",
@@ -12,7 +12,7 @@ export class ProductService {
   getProducts(setting: Settings) {
     const { limit, skip } = setting;
     return this.http.get<ProductApiResponse>(
-      `${API.products}?limit=${limit}&skip=${skip}`
+      `${APP_API.products}?limit=${limit}&skip=${skip}`
     );
   }
 }

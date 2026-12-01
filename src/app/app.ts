@@ -27,8 +27,8 @@ import { LoggerService } from './services/logger.service';
   templateUrl: './app.html',
 })
 export class App {
-  loggerService = inject(LoggerService);
+  loggerServices = inject(LOGGER_TOKEN);
   constructor() {
-    this.loggerService.log('cc')
+    this.loggerServices.forEach((loggerService) => loggerService.log('cc'))
   }
 }

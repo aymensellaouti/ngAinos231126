@@ -12,21 +12,40 @@ import { LoggerService } from './services/logger.service';
 import { CvService } from './cv/services/cv.service';
 import { APP_CONST } from './config/const.config';
 import { FakeCvService } from './cv/services/fake-cv.service';
-
+import { UUID_TOKEN } from './providers/tokens/uuid.token';
+import {v4 as uuidV4} from 'uuid';
+import { Logger2Service } from './services/logger2.service';
+import { Logger3Service } from './services/logger3.service';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
     provideToastr(),
     provideSignalFormsConfig({
-      classes: NG_STATUS_CLASSES
+      classes: NG_STATUS_CLASSES,
     }),
-    provideHttpClient(withInterceptors([
-      authInterceptor
-    ])),
+    provideHttpClient(withInterceptors([authInterceptor])),
     {
       provide: CvService,
-      useClass: APP_CONST.env == 'prod' ? CvService : FakeCvService
-    }
+      useClass: APP_CONST.env == 'prod' ? CvService : FakeCvService,
+    },
+    {
+      provide: UUID_TOKEN,
+      useValue: uuidV4,
+    },
+    {
+      provide: LOGGER_TOKEN,
+      useClass: LoggerService,
+      multi: true,
+    },
+    {
+      provide: LOGGER_TOKEN,
+      useClass: Logger2Service,
+      multi: true,
+    },    {
+      provide: LOGGER_TOKEN,
+      useClass: Logger3Service,
+      multi: true,
+    },
   ],
 };
