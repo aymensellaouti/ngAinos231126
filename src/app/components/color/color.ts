@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
+import { HotCold } from '../../rxjs/hot-cold/hot-cold';
 
 @Component({
-  imports: [],
+  imports: [HotCold],
   selector: 'app-color',
   styleUrl: './color.css',
   templateUrl: './color.html',
