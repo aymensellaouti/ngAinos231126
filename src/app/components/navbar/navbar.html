@@ -28,6 +28,7 @@
         <a class="nav-link" routerLink="todo/detail" routerLinkActive="active text-danger">Detail Todo</a>
         <a class="nav-link" routerLink="weekTodo" routerLinkActive="active text-danger">Week Todo</a>
         <a class="nav-link" routerLink="color" routerLinkActive="active text-danger">Color</a>
+        <a class="nav-link" routerLink="products" routerLinkActive="active text-danger">Products</a>
         @if (authService.isLoggedIn$ | async) {
           <a class="nav-link" (click)="logout()">Logout</a>
         } @else {
