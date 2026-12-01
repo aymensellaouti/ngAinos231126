@@ -7,12 +7,13 @@ import { DefaultImagePipe } from '../pipes/default-image-pipe';
 import { AuthService } from '../../auth/service/auth.service';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { catchError, EMPTY } from 'rxjs';
+import { AutocompleteComponent } from '../autocomplete/autocomplete.component';
 
 @Component({
   selector: 'app-details-cv',
   templateUrl: './details-cv.component.html',
   styleUrls: ['./details-cv.component.css'],
-  imports: [DefaultImagePipe],
+  imports: [DefaultImagePipe, AutocompleteComponent],
 })
 export class DetailsCvComponent implements OnInit {
   authService = inject(AuthService);
