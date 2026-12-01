@@ -35,7 +35,7 @@
               </tbody>
             </table>
             <div class="d-flex justify-content-center">
-            @if (authService.isAuthenticated()) {
+            @if (authService.isLoggedIn$ | async) {
               <button
                 (click)="deleteCv()"
                 class="btn btn-danger">

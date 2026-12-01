@@ -8,12 +8,13 @@ import { AuthService } from '../../auth/service/auth.service';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { catchError, EMPTY } from 'rxjs';
 import { AutocompleteComponent } from '../autocomplete/autocomplete.component';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-details-cv',
   templateUrl: './details-cv.component.html',
   styleUrls: ['./details-cv.component.css'],
-  imports: [DefaultImagePipe, AutocompleteComponent],
+  imports: [DefaultImagePipe, AutocompleteComponent, AsyncPipe],
 })
 export class DetailsCvComponent implements OnInit {
   authService = inject(AuthService);
